@@ -50,4 +50,4 @@ The stack workflow also assigns transitions between flat and increasing segments
 
 ## Notes
 
-Sen's slope uses actual year intervals. The near-zero slope class takes precedence over direction. BFAST retains mean filling for the stack workflow and linear interpolation with endpoint filling for the annual workflow. The annual workflow masks negative NDVI by default; the stack workflow treats -1 as missing. These settings can be changed through the functions. The requested segment length is converted to `h` and capped at 0.45 (annual) or 0.49 (stack), so it is not a strict minimum for short series. Missing-value handling and temporal autocorrelation may affect inference. These scripts are reorganized research workflows, not an exact reproduction of published results.
+Sen's slope uses actual year intervals. The near-zero slope class takes precedence over direction. BFAST retains mean filling for the stack workflow and linear interpolation with endpoint filling for the annual workflow. 
