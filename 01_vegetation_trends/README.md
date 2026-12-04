@@ -51,3 +51,30 @@ The stack workflow also assigns transitions between flat and increasing segments
 ## Notes
 
 Sen's slope uses actual year intervals. The near-zero slope class takes precedence over direction. BFAST retains mean filling for the stack workflow and linear interpolation with endpoint filling for the annual workflow. 
+
+## EEMD decomposition
+
+```bash
+pip install numpy scipy rasterio EMD-signal
+python eemd_vegetation_decomposition.py monthly_ndvi.tif results/eemd --lower 12 --upper 48 --trials 100 --seed 42
+```
+
+The input is a chronologically ordered, regularly sampled multiband raster. Three stacks describe short-period (<12 samples), intermediate-period (12–48 samples), and long-period plus trend components (>48 samples). 
+
+Wu, Z., & Huang, N. E. (2009). Ensemble empirical mode decomposition: A noise-assisted data analysis method. *Advances in Adaptive Data Analysis*, 1, 1–41. https://doi.org/10.1142/S1793536909000047
+
+## Change-point analysis
+
+```bash
+pip install numpy pandas scipy matplotlib
+python change_point_detection.py annual_ndvi.csv results/change_points --time year --value ndvi
+```
+
+The CSV must contain unique, regularly spaced time labels and complete observations. The script reports candidate breaks from sequential Mann–Kendall, Pettitt, Buishand U and SNHT, along with forward and backward MK statistics. 
+
+References:
+
+- Sneyers, R. (1990). *On the statistical analysis of series of observations*. WMO Technical Note No. 143.
+- Pettitt, A. N. (1979). A non-parametric approach to the change-point problem. *Applied Statistics*, 28, 126–135.
+- Buishand, T. A. (1982). Some methods for testing the homogeneity of rainfall records. *Journal of Hydrology*, 58, 11–27. https://doi.org/10.1016/0022-1694(82)90066-X
+- Alexandersson, H. (1986). A homogeneity test applied to precipitation data. *Journal of Climatology*, 6, 661–675. https://doi.org/10.1002/joc.3370060607
